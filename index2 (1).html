@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BSIT STUDENTS GRADING SYSTEM</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: lightsalmon;
+}
+
+h2 {
+  text-align: center;
+}
+
+.info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.info input, .info select {
+  margin: 5px;
+  padding: 8px;
+  width: 150px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  background-color: #28a745;
+  color: black;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid black;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #28a745;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<h2>BSIT STUDENTS GRADING SYSTEM</h2>
+
+<!-- INPUT SECTION -->
+<div class="info">
+  <input type="text" id="studentName" placeholder="Student Name">
+  <input type="number" id="quiz" placeholder="Quiz">
+  <input type="number" id="lab" placeholder="Lab">
+  <input type="number" id="assign" placeholder="Assignment">
+  <input type="number" id="attend" placeholder="Attendance">
+  <input type="number" id="exam" placeholder="Exam">
+</div>
+
+<div style="text-align:center;">
+  <button onclick="addStudent()">➕ Add Student</button>
+  <button onclick="calculateGrade()">Calculate All Grades</button>
+</div>
+
+<h3 style="text-align:center;">Student List</h3>
+
+<table id="gradeTable">
+<tr>
+  <th>Name</th>
+  <th>Quiz (20%)</th>
+  <th>Laboratory (30%)</th>
+  <th>Assignment (10%)</th>
+  <th>Attendance (10%)</th>
+  <th>Major Exam (30%)</th>
+  <th>Final</th>
+</tr>
+
+<!-- EMPTY TABLE -->
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>-</td></tr>
+
+</table>
+
+<script>
+
+// ADD STUDENT WITH GRADES
+function addStudent() {
+  let name = document.getElementById("studentName").value;
+  let quiz = document.getElementById("quiz").value;
+  let lab = document.getElementById("lab").value;
+  let assign = document.getElementById("assign").value;
+  let attend = document.getElementById("attend").value;
+  let exam = document.getElementById("exam").value;
+
+  let table = document.getElementById("gradeTable");
+
+  for (let i = 1; i < table.rows.length; i++) {
+    let cells = table.rows[i].cells;
+
+    if (cells[0].innerText === "") {
+      cells[0].innerText = name;
+      cells[1].innerText = quiz;
+      cells[2].innerText = lab;
+      cells[3].innerText = assign;
+      cells[4].innerText = attend;
+      cells[5].innerText = exam;
+      break;
+    }
+  }
+
+  // CLEAR INPUTS
+  document.getElementById("studentName").value = "";
+  document.getElementById("quiz").value = "";
+  document.getElementById("lab").value = "";
+  document.getElementById("assign").value = "";
+  document.getElementById("attend").value = "";
+  document.getElementById("exam").value = "";
+}
+
+// CALCULATE FINAL GRADE
+function calculateGrade() {
+  let table = document.getElementById("gradeTable");
+
+  for (let i = 1; i < table.rows.length; i++) {
+    let cells = table.rows[i].cells;
+
+    let quiz = parseFloat(cells[1].innerText) || 0;
+    let lab = parseFloat(cells[2].innerText) || 0;
+    let assign = parseFloat(cells[3].innerText) || 0;
+    let attend = parseFloat(cells[4].innerText) || 0;
+    let exam = parseFloat(cells[5].innerText) || 0;
+
+    let finalGrade = (quiz * 0.20) +
+                     (lab * 0.30) +
+                     (assign * 0.10) +
+                     (attend * 0.10) +
+                     (exam * 0.30);
+
+    cells[6].innerText = finalGrade.toFixed(2);
+  }
+}
+
+</script>
+
+</body>
+</html>
